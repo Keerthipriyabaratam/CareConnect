@@ -12,7 +12,12 @@ SECRET_KEY = 'django-insecure-_+pdb2e+g@popeilyb2eb59t!9&zlc*v86^)u1-9nb(y+d4vp_
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    '10.0.2.2',
+]
+
 
 
 # ===========================
@@ -40,6 +45,9 @@ INSTALLED_APPS = [
     'users',
     'society',
     'emergency_contacts',
+    'sos_alert',
+    'notification_center',
+    'drf_yasg'
 
 ]
 
@@ -176,7 +184,7 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
+import firebase.firebase_config
 
 # ===========================
 # CUSTOM USER MODEL
@@ -268,3 +276,5 @@ SPECTACULAR_SETTINGS = {
 # ===========================
 
 CORS_ALLOW_ALL_ORIGINS = True
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"

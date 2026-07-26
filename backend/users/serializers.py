@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import User
+from .models import User, Device
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -91,3 +91,44 @@ class ResidentApprovalSerializer(serializers.ModelSerializer):
 class VerifyEmailSerializer(serializers.Serializer):
 
     email = serializers.EmailField()
+
+
+# ==========================================
+# DEVICE SERIALIZER (NEW)
+# ==========================================
+
+class DeviceSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Device
+        fields = [
+            "id",
+            "user",
+            "fcm_token",
+            "created_at",
+        ]
+        read_only_fields = [
+            "id",
+            "created_at",
+        ]
+        read_only_fields = [
+        "id",
+       "approval_status",
+        ]
+        # ==========================================
+# VOLUNTEER AVAILABILITY SERIALIZER
+# ==========================================
+
+class VolunteerAvailabilitySerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "username",
+            "is_available",
+        ]
+        read_only_fields = [
+            "id",
+            "username",
+        ]

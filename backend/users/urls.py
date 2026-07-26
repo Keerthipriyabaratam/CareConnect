@@ -6,6 +6,9 @@ from .views import (
     VerifyEmailView,
     ResidentDirectoryView,
     ResidentApprovalView,
+    SaveFCMTokenAPIView,
+    SendNotificationAPIView,
+    VolunteerAvailabilityAPIView,
 )
 
 urlpatterns = [
@@ -33,6 +36,27 @@ urlpatterns = [
     path(
         "resident/<int:pk>/approve/",
         ResidentApprovalView.as_view(),
+    ),
+
+    # ==========================
+    # SAVE FCM TOKEN
+    # ==========================
+    path(
+    "save-fcm-token/",
+    SaveFCMTokenAPIView.as_view(),
+),
+
+    path(
+    "send-notification/",
+    SendNotificationAPIView.as_view(),
+),
+    # ==========================================
+    # VOLUNTEER AVAILABILITY
+    # ==========================================
+
+    path(
+        "volunteer/availability/",
+        VolunteerAvailabilityAPIView.as_view(),
     ),
 
 ]
